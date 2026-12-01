@@ -1,0 +1,21 @@
+[
+  {
+    "id": "prod-1",
+    "titulo": "Kit Ferramentas e Acessórios Selecionados",
+    "preco": "R$ 129,90",
+    "imagens": [
+      "https://http2.mlstatic.com/D_NQ_NP_2X_601325-MLA46516512347_062021-F.webp"
+    ],
+    "linkAfiliado": "https://www.mercadolivre.com.br/",
+    "legenda": "Produto selecionado por Jean Carlos como afiliado do Mercado Livre. Explico aqui para que serve e por que vale a pena: você clica em Comprar Agora e finaliza direto no aplicativo oficial do Mercado Livre com segurança e entrega rápida.",
+    "cliques": 0,
+    "feedbacks": [
+      {
+        "nome": "Cliente Comprador",
+        "estrelas": 5,
+        "comentario": "Comprei pelo link e chegou certinho pelo Mercado Livre.",
+        "foto": ""
+      }
+    ]
+  }
+]
