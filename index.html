@@ -24,17 +24,16 @@
       justify-content: space-between;
       align-items: center;
       box-shadow: 0 2px 6px rgba(0,0,0,0.08);
-      position: sticky;
-      top: 0;
-      z-index: 10;
+      position: relative;
+      z-index: 20;
     }
 
-    header h1 { font-size: 1.1rem; font-weight: 800; color: #111; }
+    header h1 { font-size: 1.05rem; font-weight: 800; color: #111; }
     .btn-modo {
       background: #1a237e;
       color: #fff;
       border: none;
-      padding: 8px 12px;
+      padding: 9px 13px;
       border-radius: 8px;
       font-size: 0.85rem;
       font-weight: 700;
@@ -72,7 +71,6 @@
       font-size: 0.95rem;
       background: #fff;
     }
-    input:focus, textarea:focus { outline: 2px solid var(--azul); border-color: transparent; }
 
     .status-busca {
       margin-top: 8px;
@@ -161,61 +159,22 @@
       border-radius: 8px;
       margin-bottom: 8px;
     }
-
-    /* Modal de Senha */
-    .modal-senha {
-      position: fixed;
-      inset: 0;
-      background: rgba(0,0,0,0.65);
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      padding: 16px;
-      z-index: 50;
-    }
-    .modal-box {
-      background: #fff;
-      width: 100%;
-      max-width: 360px;
-      border-radius: 14px;
-      padding: 20px;
-      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
-    }
-
-    .oculto { display: none !important; }
   </style>
 </head>
 <body>
 
   <header>
     <h1 id="tituloTopo">Ofertas Mercado Livre</h1>
-    <button class="btn-modo" id="btnAlternarModo" onclick="solicitarAcessoPainel()">Painel Vendedor</button>
+    <button type="button" class="btn-modo" id="btnAlternarModo">Painel Vendedor</button>
   </header>
-
-  <!-- Modal de Senha do Painel -->
-  <div id="modalSenha" class="modal-senha oculto">
-    <div class="modal-box">
-      <h2>Acesso ao Painel</h2>
-      <p style="font-size:0.86rem; color:#555; margin-bottom:8px;">Digite a senha do vendedor para gerenciar produtos.</p>
-      <label for="inputSenhaPainel">Senha</label>
-      <input type="password" id="inputSenhaPainel" placeholder="Digite a senha..." onkeydown="if(event.key==='Enter') validarSenhaPainel()" />
-      <div id="erroSenha" style="color:#d32f2f; font-size:0.84rem; margin-top:6px; display:none;">Senha incorreta. Tente novamente.</div>
-      <button type="button" class="btn btn-azul" onclick="validarSenhaPainel()">Entrar no Painel</button>
-      <button type="button" class="btn" style="background:#eee; color:#222;" onclick="fecharModalSenha()">Cancelar</button>
-    </div>
-  </div>
 
   <div class="container">
 
-    <!-- ==================== VITRINE PARA CLIENTES ==================== -->
     <div id="telaVitrine">
-      <div id="listaVitrine">
-        <div class="card" style="text-align:center;">Carregando ofertas...</div>
-      </div>
+      <div id="listaVitrine"></div>
     </div>
 
-    <!-- ==================== PAINEL DO VENDEDOR ==================== -->
-    <div id="telaPainel" class="oculto">
+    <div id="telaPainel" style="display: none;">
 
       <div class="metricas">
         <div class="metrica-box">
@@ -236,9 +195,9 @@
         <h2>1. Cadastro Automático pelo Link</h2>
 
         <label for="inputLink">Link de Afiliado do Mercado Livre (meli.la)</label>
-        <input type="url" id="inputLink" placeholder="Cole aqui seu link (ex: https://meli.la/...)" oninput="agendarExtracao()" onpaste="setTimeout(extrairDadosDoLink, 100)" />
+        <input type="url" id="inputLink" placeholder="Cole aqui seu link (ex: https://meli.la/...)" />
 
-        <button type="button" class="btn btn-amarelo" onclick="extrairDadosDoLink()">🔍 Buscar Foto, Preço e Legenda Agora</button>
+        <button type="button" class="btn btn-amarelo" id="btnBuscarDados">🔍 Buscar Foto, Preço e Legenda Agora</button>
         <div id="statusBusca" class="status-busca"></div>
 
         <div class="preview-box">
@@ -247,7 +206,7 @@
           <label for="inputFotoGaleria" style="margin-top:8px; font-weight:600; color:#3483fa; cursor:pointer;">
             + Opcional: trocar foto pela galeria do celular
           </label>
-          <input type="file" id="inputFotoGaleria" accept="image/*" style="display:none;" onchange="carregarFotoLocal(event)" />
+          <input type="file" id="inputFotoGaleria" accept="image/*" style="display:none;" />
         </div>
 
         <label for="inputNome">Nome do Produto (preenchido automático)</label>
@@ -259,8 +218,8 @@
         <label for="inputLegenda">Explicação / Legenda (vira áudio automático)</label>
         <textarea id="inputLegenda" rows="4" placeholder="A legenda automática aparecerá aqui..."></textarea>
 
-        <button type="button" class="btn btn-amarelo" onclick="ouvirAudioLegenda()">🔊 Ouvir Áudio da Legenda</button>
-        <button type="button" class="btn btn-azul" onclick="adicionarProduto()">➕ Adicionar Produto na Lista</button>
+        <button type="button" class="btn btn-amarelo" id="btnOuvirAudio">🔊 Ouvir Áudio da Legenda</button>
+        <button type="button" class="btn btn-azul" id="btnAdicionarProduto">➕ Adicionar Produto na Lista</button>
       </div>
 
       <div class="card">
@@ -269,8 +228,8 @@
           Ao clicar em Publicar, o arquivo <b>produtos.json</b> no GitHub é atualizado automaticamente.
         </p>
         <label for="inputToken">GitHub Personal Access Token</label>
-        <input type="password" id="inputToken" placeholder="ghp_..." onchange="salvarTokenLocal()" />
-        <button type="button" class="btn btn-verde" onclick="publicarNoGitHub()">🚀 Publicar Alterações no GitHub</button>
+        <input type="password" id="inputToken" placeholder="ghp_..." />
+        <button type="button" class="btn btn-verde" id="btnPublicarGithub">🚀 Publicar Alterações no GitHub</button>
         <div id="statusGithub" class="status-busca"></div>
       </div>
 
@@ -292,61 +251,68 @@
     let imagemAtualUrl = "";
     let timerDigitacao = null;
     let painelDesbloqueado = false;
+    let painelAberto = false;
 
-    window.addEventListener("DOMContentLoaded", () => {
-      const tokenSalvo = localStorage.getItem("gh_token_afiliado");
-      if (tokenSalvo) document.getElementById("inputToken").value = tokenSalvo;
+    function configurarEventos() {
+      document.getElementById("btnAlternarModo").addEventListener("click", alternarPainel);
+      document.getElementById("btnBuscarDados").addEventListener("click", extrairDadosDoLink);
+      document.getElementById("btnOuvirAudio").addEventListener("click", () => ouvirAudioLegenda());
+      document.getElementById("btnAdicionarProduto").addEventListener("click", adicionarProduto);
+      document.getElementById("btnPublicarGithub").addEventListener("click", publicarNoGitHub);
+      document.getElementById("inputFotoGaleria").addEventListener("change", carregarFotoLocal);
+      document.getElementById("inputToken").addEventListener("change", salvarTokenLocal);
 
-      carregarProdutos();
+      const inputLink = document.getElementById("inputLink");
+      inputLink.addEventListener("input", () => {
+        clearTimeout(timerDigitacao);
+        const val = inputLink.value.trim();
+        if (val.startsWith("http")) {
+          timerDigitacao = setTimeout(extrairDadosDoLink, 700);
+        }
+      });
+      inputLink.addEventListener("paste", () => {
+        setTimeout(extrairDadosDoLink, 150);
+      });
+    }
 
-      if (new URLSearchParams(window.location.search).get("admin") === "1") {
-        solicitarAcessoPainel();
-      }
-    });
-
-    function solicitarAcessoPainel() {
-      const painelAberto = !document.getElementById("telaPainel").classList.contains("oculto");
+    function alternarPainel() {
       if (painelAberto) {
-        mostrarVitrine();
+        painelAberto = false;
+        atualizarVisibilidade();
         return;
       }
-      if (painelDesbloqueado) {
-        mostrarPainel();
-        return;
-      }
-      document.getElementById("erroSenha").style.display = "none";
-      document.getElementById("inputSenhaPainel").value = "";
-      document.getElementById("modalSenha").classList.remove("oculto");
-      setTimeout(() => document.getElementById("inputSenhaPainel").focus(), 100);
-    }
 
-    function fecharModalSenha() {
-      document.getElementById("modalSenha").classList.add("oculto");
-    }
-
-    function validarSenhaPainel() {
-      const digitada = document.getElementById("inputSenhaPainel").value;
-      if (digitada === SENHA_PAINEL) {
+      if (!painelDesbloqueado) {
+        const digitada = window.prompt("Digite a senha do painel:");
+        if (digitada === null) return;
+        if (digitada.trim() !== SENHA_PAINEL) {
+          window.alert("Senha incorreta.");
+          return;
+        }
         painelDesbloqueado = true;
-        fecharModalSenha();
-        mostrarPainel();
-      } else {
-        document.getElementById("erroSenha").style.display = "block";
       }
+
+      painelAberto = true;
+      atualizarVisibilidade();
     }
 
-    function mostrarPainel() {
-      document.getElementById("telaVitrine").classList.add("oculto");
-      document.getElementById("telaPainel").classList.remove("oculto");
-      document.getElementById("btnAlternarModo").textContent = "Ver Vitrine";
-      document.getElementById("tituloTopo").textContent = "Painel do Vendedor - Jean Carlos";
-    }
+    function atualizarVisibilidade() {
+      const vitrine = document.getElementById("telaVitrine");
+      const painel = document.getElementById("telaPainel");
+      const btn = document.getElementById("btnAlternarModo");
+      const titulo = document.getElementById("tituloTopo");
 
-    function mostrarVitrine() {
-      document.getElementById("telaPainel").classList.add("oculto");
-      document.getElementById("telaVitrine").classList.remove("oculto");
-      document.getElementById("btnAlternarModo").textContent = "Painel Vendedor";
-      document.getElementById("tituloTopo").textContent = "Ofertas Mercado Livre";
+      if (painelAberto) {
+        vitrine.style.display = "none";
+        painel.style.display = "block";
+        btn.textContent = "Ver Vitrine";
+        titulo.textContent = "Painel - Jean Carlos";
+      } else {
+        painel.style.display = "none";
+        vitrine.style.display = "block";
+        btn.textContent = "Painel Vendedor";
+        titulo.textContent = "Ofertas Mercado Livre";
+      }
     }
 
     function salvarTokenLocal() {
@@ -358,14 +324,6 @@
       const el = document.getElementById(id);
       el.className = "status-busca status-" + tipo;
       el.innerHTML = mensagem;
-    }
-
-    function agendarExtracao() {
-      clearTimeout(timerDigitacao);
-      const link = document.getElementById("inputLink").value.trim();
-      if (link.startsWith("http")) {
-        timerDigitacao = setTimeout(extrairDadosDoLink, 600);
-      }
     }
 
     function formatarMoeda(valor) {
@@ -488,7 +446,7 @@
       } catch (erro) {
         mostrarStatus(
           "statusBusca",
-          "⚠️ O Mercado Livre bloqueou a leitura automática deste link curto no momento. Você pode preencher manualmente ou colar o link completo do produto (com MLB...).",
+          "⚠️ Não foi possível puxar automaticamente agora. Preencha os campos abaixo ou cole o link completo (com MLB...).",
           "erro"
         );
       }
@@ -504,7 +462,7 @@
         fala.rate = 1.02;
         window.speechSynthesis.speak(fala);
       } else {
-        alert("Seu navegador não suporta leitura de áudio.");
+        window.alert("Seu navegador não suporta leitura de áudio.");
       }
     }
 
@@ -515,7 +473,7 @@
       const legenda = document.getElementById("inputLegenda").value.trim();
 
       if (!link || !nome) {
-        alert("Preencha pelo menos o link de afiliado e o nome do produto.");
+        window.alert("Preencha pelo menos o link de afiliado e o nome do produto.");
         return;
       }
 
@@ -555,4 +513,125 @@
 
     async function carregarProdutos() {
       try {
-        const resp = await fetch(`${GI
+        const resp = await fetch(`${GITHUB_FILE}?t=${Date.now()}`, { cache: "no-store" });
+        if (resp.ok) {
+          const dados = await resp.json();
+          if (Array.isArray(dados)) {
+            produtos = dados;
+            renderizarTudo();
+          }
+        }
+      } catch (_) {}
+    }
+
+    async function publicarNoGitHub() {
+      const token = document.getElementById("inputToken").value.trim();
+      if (!token) {
+        mostrarStatus("statusGithub", "⚠️ Cole seu GitHub Personal Access Token (ghp_...) antes de publicar.", "erro");
+        return;
+      }
+
+      salvarTokenLocal();
+      mostrarStatus("statusGithub", "⏳ Salvando produtos.json no GitHub...", "info");
+
+      const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`;
+
+      try {
+        let sha = null;
+        const getResp = await fetch(apiUrl, {
+          headers: { Authorization: `Bearer ${token}`, Accept: "application/vnd.github+json" }
+        });
+        if (getResp.ok) {
+          const fileData = await getResp.json();
+          sha = fileData.sha;
+        }
+
+        const jsonString = JSON.stringify(produtos, null, 2);
+        const contentBase64 = btoa(unescape(encodeURIComponent(jsonString)));
+
+        const body = {
+          message: "Atualiza produtos pelo painel automático",
+          content: contentBase64
+        };
+        if (sha) body.sha = sha;
+
+        const putResp = await fetch(apiUrl, {
+          method: "PUT",
+          headers: {
+            Authorization: `Bearer ${token}`,
+            Accept: "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify(body)
+        });
+
+        if (!putResp.ok) {
+          const errJson = await putResp.json();
+          throw new Error(errJson.message || "Erro ao salvar no GitHub");
+        }
+
+        mostrarStatus(
+          "statusGithub",
+          "✅ Publicado com sucesso! Em cerca de 1 minuto todos os visitantes já verão os novos produtos.",
+          "ok"
+        );
+      } catch (e) {
+        mostrarStatus("statusGithub", "❌ Erro ao publicar: " + e.message, "erro");
+      }
+    }
+
+    function atualizarMetricas() {
+      document.getElementById("statProdutos").textContent = produtos.length;
+      const cliques = produtos.reduce((acc, p) => acc + (p.cliques || 0), 0);
+      const feedbacks = produtos.reduce((acc, p) => acc + (p.feedbacks || 0), 0);
+      document.getElementById("statCliques").textContent = cliques;
+      document.getElementById("statFeedbacks").textContent = feedbacks;
+    }
+
+    function renderizarTudo() {
+      atualizarMetricas();
+
+      const listaVitrine = document.getElementById("listaVitrine");
+      if (produtos.length === 0) {
+        listaVitrine.innerHTML = `<div class="card" style="text-align:center;">Nenhuma oferta publicada ainda.</div>`;
+      } else {
+        listaVitrine.innerHTML = produtos.map((p) => `
+          <div class="produto-vitrine">
+            ${p.imagem ? `<img src="${p.imagem}" alt="${p.nome}" loading="lazy" />` : ""}
+            <div class="produto-titulo">${p.nome}</div>
+            <div class="produto-preco">${p.preco}</div>
+            <div class="produto-legenda">${p.legenda}</div>
+            <div class="acoes-vitrine">
+              <button type="button" class="btn btn-amarelo" style="margin-top:0;" onclick="ouvirAudioLegenda(${JSON.stringify(p.legenda)})">
+                🔊 Ouvir Explicação do Produto
+              </button>
+              <a class="link-comprar" href="${p.link}" target="_blank" rel="noopener noreferrer" onclick="registrarClique(${p.id})">
+                🛒 Comprar no Mercado Livre
+              </a>
+            </div>
+          </div>
+        `).join("");
+      }
+
+      const listaAdmin = document.getElementById("listaAdmin");
+      if (produtos.length === 0) {
+        listaAdmin.innerHTML = `<p style="font-size:0.88rem; color:#666;">Nenhum produto cadastrado.</p>`;
+      } else {
+        listaAdmin.innerHTML = produtos.map((p) => `
+          <div class="item-admin">
+            <div>
+              <strong style="font-size:0.92rem; display:block;">${p.nome}</strong>
+              <span style="font-size:0.8rem; color:#555;">${p.preco} • Cliques: ${p.cliques || 0}</span>
+            </div>
+            <button type="button" class="btn btn-vermelho" onclick="excluirProduto(${p.id})">Excluir</button>
+          </div>
+        `).join("");
+      }
+    }
+
+    configurarEventos();
+    renderizarTudo();
+    carregarProdutos();
+  </script>
+</body>
+</html>
