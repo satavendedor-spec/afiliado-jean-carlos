@@ -194,10 +194,10 @@
       <div class="card">
         <h2>1. Publicar Automaticamente pelo Link (Robô GitHub)</h2>
         <p style="font-size:0.85rem; color:#555; margin-bottom:8px;">
-          Cole o link <b>meli.la</b> e clique no botão verde. O GitHub busca foto, título, preço, cria a legenda e publica sozinho em ~45 segundos.
+          Cole o link <b>meli.la</b> e toque no botão verde. O GitHub busca foto, título, preço, cria a legenda e publica sozinho em cerca de 45 segundos.
         </p>
 
-        <label for="inputToken">GitHub Personal Access Token (salvo no navegador)</label>
+        <label for="inputToken">GitHub Personal Access Token (guardado no navegador)</label>
         <input type="password" id="inputToken" placeholder="ghp_..." />
 
         <label for="inputLinkAuto">Link de Afiliado do Mercado Livre (meli.la)</label>
@@ -218,7 +218,7 @@
           <img id="previewImg" alt="Pré-visualização do produto" />
           <div id="previewTexto" style="font-size:0.82rem; color:#666;">Nenhuma foto selecionada</div>
           <label for="inputFotoGaleria" style="margin-top:8px; font-weight:600; color:#3483fa; cursor:pointer;">
-            + Escolher foto da galeria do celular
+            + Escolher foto da galeria do telemóvel
           </label>
           <input type="file" id="inputFotoGaleria" accept="image/*" style="display:none;" />
         </div>
@@ -233,7 +233,7 @@
         <textarea id="inputLegenda" rows="3" placeholder="Gerada automaticamente ao digitar o nome..."></textarea>
 
         <button type="button" class="btn btn-amarelo" id="btnOuvirAudio">🔊 Ouvir Áudio da Legenda</button>
-        <button type="button" class="btn btn-azul" id="btnAdicionarManual">➕ Adicionar Manualmente e Salvar</button>
+        <button type="button" class="btn btn-azul" id="btnAdicionarManual">➕ Adicionar Manualmente e Guardar</button>
         <div id="statusManual" class="status-busca"></div>
       </div>
 
@@ -265,7 +265,7 @@
       document.getElementById("btnEnviarRobo").addEventListener("click", enviarLinkParaRobo);
       document.getElementById("btnRecarregarLista").addEventListener("click", () => carregarProdutos(true));
       document.getElementById("btnOuvirAudio").addEventListener("click", () => ouvirAudioLegenda());
-      document.getElementById("btnAdicionarManual").addEventListener("click", adicionarManualESalvar);
+      document.getElementById("btnAdicionarManual").addEventListener("click", adicionarManualEGuardar);
       document.getElementById("inputFotoGaleria").addEventListener("change", carregarFotoLocal);
       document.getElementById("inputToken").addEventListener("change", salvarTokenLocal);
 
@@ -331,16 +331,15 @@
 
     function gerarLegendaAutomatica(titulo, preco) {
       const trechoPreco = preco ? ` por apenas ${preco}` : "";
-      return `Confira esta oferta: ${titulo}${trechoPreco}! Produto selecionado com entrega rápida. Clique no botão azul abaixo para finalizar sua compra com total segurança diretamente no site ou aplicativo oficial do Mercado Livre.`;
+      return `Confira esta oferta: ${titulo}${trechoPreco}! Produto selecionado com entrega rápida. Clique no botão azul abaixo para finalizar a sua compra com total segurança diretamente no site ou aplicação oficial do Mercado Livre.`;
     }
 
-    // ================= DISPARO DO ROBÔ GITHUB ACTIONS =================
     async function enviarLinkParaRobo() {
       const token = document.getElementById("inputToken").value.trim();
       const link = document.getElementById("inputLinkAuto").value.trim();
 
       if (!token) {
-        mostrarStatus("statusRobo", "⚠️ Cole primeiro seu GitHub Personal Access Token (ghp_...) acima.", "erro");
+        mostrarStatus("statusRobo", "⚠️ Cole primeiro o seu GitHub Personal Access Token (ghp_...) acima.", "erro");
         return;
       }
       if (!link || !link.startsWith("http")) {
@@ -349,7 +348,7 @@
       }
 
       salvarTokenLocal();
-      mostrarStatus("statusRobo", "⏳ Enviando link para o robô do GitHub Actions...", "info");
+      mostrarStatus("statusRobo", "⏳ A enviar link para o robô do GitHub Actions...", "info");
 
       const urlDispatch = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/actions/workflows/${WORKFLOW_FILE}/dispatches`;
 
@@ -371,20 +370,19 @@
           document.getElementById("inputLinkAuto").value = "";
           mostrarStatus(
             "statusRobo",
-            "✅ Link enviado com sucesso! O GitHub está buscando foto, preço e legenda agora. A lista será atualizada automaticamente em 50 segundos...",
+            "✅ Link enviado com sucesso! O GitHub está a buscar foto, preço e legenda agora. A lista será atualizada automaticamente em 50 segundos...",
             "ok"
           );
           setTimeout(() => carregarProdutos(true), 50000);
         } else {
           const err = await resp.json().catch(() => ({}));
-          throw new Error(err.message || `Erro HTTP ${resp.status}. Verifique se o token tem permissão 'workflow' e se o arquivo .github/workflows/${WORKFLOW_FILE} existe.`);
+          throw new Error(err.message || `Erro HTTP ${resp.status}. Verifique se o token tem permissão 'workflow' e se o ficheiro .github/workflows/${WORKFLOW_FILE} existe.`);
         }
       } catch (e) {
         mostrarStatus("statusRobo", "❌ Falha ao acionar o robô: " + e.message, "erro");
       }
     }
 
-    // ================= CADASTRO MANUAL E EXCLUSÃO =================
     function carregarFotoLocal(event) {
       const file = event.target.files[0];
       if (!file) return;
@@ -409,11 +407,11 @@
         fala.rate = 1.02;
         window.speechSynthesis.speak(fala);
       } else {
-        window.alert("Seu navegador não suporta leitura de áudio.");
+        window.alert("O seu navegador não suporta leitura de áudio.");
       }
     }
 
-    async function adicionarManualESalvar() {
+    async function adicionarManualEGuardar() {
       const link = document.getElementById("inputLinkManual").value.trim();
       const nome = document.getElementById("inputNome").value.trim();
       const preco = document.getElementById("inputPreco").value.trim();
@@ -436,7 +434,7 @@
       });
 
       renderizarTudo();
-      await salvarProdutosNoGitHub("statusManual");
+      await guardarProdutosNoGitHub("statusManual");
 
       document.getElementById("inputLinkManual").value = "";
       document.getElementById("inputNome").value = "";
@@ -450,7 +448,7 @@
     async function excluirProduto(id) {
       produtos = produtos.filter((p) => p.id !== id);
       renderizarTudo();
-      await salvarProdutosNoGitHub("statusRobo");
+      await guardarProdutosNoGitHub("statusRobo");
     }
 
     function registrarClique(id) {
@@ -463,7 +461,6 @@
 
     async function carregarProdutos(avisar = false) {
       try {
-        // Lê direto da API/Raw do GitHub para não pegar cache antigo do Pages
         const rawUrl = `https://raw.githubusercontent.com/${GITHUB_OWNER}/${GITHUB_REPO}/main/${GITHUB_FILE}?t=${Date.now()}`;
         const resp = await fetch(rawUrl, { cache: "no-store" });
         if (resp.ok) {
@@ -491,15 +488,15 @@
       } catch (_) {}
     }
 
-    async function salvarProdutosNoGitHub(statusId) {
+    async function guardarProdutosNoGitHub(statusId) {
       const token = document.getElementById("inputToken").value.trim();
       if (!token) {
-        mostrarStatus(statusId, "⚠️ Informe seu GitHub Personal Access Token no campo 1 para salvar no GitHub.", "erro");
+        mostrarStatus(statusId, "⚠️ Indique o seu GitHub Personal Access Token no campo 1 para guardar no GitHub.", "erro");
         return;
       }
 
       salvarTokenLocal();
-      mostrarStatus(statusId, "⏳ Salvando produtos.json no GitHub...", "info");
+      mostrarStatus(statusId, "⏳ A guardar produtos.json no GitHub...", "info");
 
       const apiUrl = `https://api.github.com/repos/${GITHUB_OWNER}/${GITHUB_REPO}/contents/${GITHUB_FILE}`;
 
@@ -534,12 +531,12 @@
 
         if (!putResp.ok) {
           const errJson = await putResp.json();
-          throw new Error(errJson.message || "Erro ao salvar no GitHub");
+          throw new Error(errJson.message || "Erro ao guardar no GitHub");
         }
 
-        mostrarStatus(statusId, "✅ Alterações salvas no GitHub com sucesso!", "ok");
+        mostrarStatus(statusId, "✅ Alterações guardadas no GitHub com sucesso!", "ok");
       } catch (e) {
-        mostrarStatus(statusId, "❌ Erro ao salvar: " + e.message, "erro");
+        mostrarStatus(statusId, "❌ Erro ao guardar: " + e.message, "erro");
       }
     }
 
@@ -559,4 +556,7 @@
         listaVitrine.innerHTML = `<div class="card" style="text-align:center;">Nenhuma oferta publicada ainda.</div>`;
       } else {
         listaVitrine.innerHTML = produtos.map((p) => `
-         
+          <div class="produto-vitrine">
+            ${p.imagem ? `<img src="${p.imagem}" alt="${p.nome}" loading="lazy" />` : ""}
+            <div class="produto-titulo">${p.nome}</div>
+            <
