@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Teste Painel</title>
+</head>
+<body style="font-family: sans-serif; padding: 20px;">
+  <h3>Teste de Botão e Senha</h3>
+  <button id="btnTeste" style="padding: 12px 16px; font-size: 16px;">Abrir Senha</button>
+  <div id="areaSenha" style="display:none; margin-top:16px;">
+    <input type="password" id="senha" placeholder="Digite hasonsata" style="padding:10px; font-size:16px;" />
+    <button id="ok" style="padding:10px 16px; font-size:16px;">Entrar</button>
+    <p id="res"></p>
+  </div>
+  <script>
+    document.getElementById("btnTeste").onclick = function () {
+      document.getElementById("areaSenha").style.display = "block";
+    };
+    document.getElementById("ok").onclick = function () {
+      var v = document.getElementById("senha").value;
+      document.getElementById("res").textContent = (v === "hasonsata") ? "LIBERADO!" : "SENHA ERRADA";
+    };
+  </script>
+</body>
+</html>
