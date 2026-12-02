@@ -3,545 +3,413 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Ofertas Selecionadas - Jean Carlos</title>
+  <title>Ofertas - Jean Carlos</title>
   <style>
-    :root {
-      --amarelo: #ffe600;
-      --azul: #3483fa;
-      --verde: #00a650;
-      --fundo: #f5f5f5;
-      --texto: #222222;
-      --borda: #dddddd;
-    }
-
-    * { box-sizing: border-box; margin: 0; padding: 0; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif; }
-    body { background: var(--fundo); color: var(--texto); padding-bottom: 48px; }
-
-    header {
-      background: var(--amarelo);
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: Arial, Helvetica, sans-serif; }
+    body { background: #f2f2f2; color: #222; padding-bottom: 40px; }
+    .topo {
+      background: #ffe600;
       padding: 14px 16px;
       display: flex;
       justify-content: space-between;
       align-items: center;
-      gap: 10px;
-      box-shadow: 0 2px 6px rgba(0,0,0,0.08);
+      gap: 8px;
     }
-
-    header h1 { font-size: 1.05rem; font-weight: 800; color: #111; }
-
-    .btn-modo {
-      background: #1a237e;
-      color: #fff;
+    .topo h1 { font-size: 1rem; font-weight: 800; color: #111; }
+    .btn {
       border: none;
-      padding: 9px 13px;
       border-radius: 8px;
-      font-size: 0.85rem;
+      padding: 11px 14px;
+      font-size: 0.92rem;
       font-weight: 700;
       cursor: pointer;
     }
-
-    .container { max-width: 600px; margin: 16px auto; padding: 0 12px; }
-
-    .card {
+    .btn-topo { background: #1a237e; color: #fff; font-size: 0.84rem; padding: 8px 12px; }
+    .btn-azul { background: #3483fa; color: #fff; width: 100%; margin-top: 10px; }
+    .btn-verde { background: #00a650; color: #fff; width: 100%; margin-top: 10px; }
+    .btn-amarelo { background: #ffe600; color: #111; width: 100%; margin-top: 10px; }
+    .btn-cinza { background: #ddd; color: #222; margin-top: 10px; }
+    .container { max-width: 560px; margin: 16px auto; padding: 0 12px; }
+    .caixa {
       background: #fff;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
-    }
-
-    .metricas { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 16px; }
-    .metrica-box {
-      background: #fffde7;
-      border: 1px solid #fff59d;
       border-radius: 10px;
-      padding: 12px 6px;
-      text-align: center;
+      padding: 16px;
+      margin-bottom: 14px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
-    .metrica-box strong { display: block; font-size: 1.3rem; color: #111; }
-    .metrica-box span { font-size: 0.78rem; color: #555; }
-
-    h2 { font-size: 1.08rem; margin-bottom: 10px; color: #111; }
-    label { display: block; font-size: 0.88rem; font-weight: 700; margin: 12px 0 6px; color: #222; }
+    h2 { font-size: 1.05rem; margin-bottom: 10px; color: #111; }
+    label { display: block; font-size: 0.88rem; font-weight: 700; margin: 10px 0 5px; }
     input, textarea {
       width: 100%;
-      padding: 12px;
-      border: 1px solid var(--borda);
+      padding: 11px;
+      border: 1px solid #bbb;
       border-radius: 8px;
       font-size: 0.95rem;
       background: #fff;
       color: #111;
     }
-
-    .btn {
-      width: 100%;
-      padding: 13px;
-      border: none;
-      border-radius: 8px;
-      font-size: 0.96rem;
-      font-weight: 700;
-      cursor: pointer;
-      margin-top: 10px;
-    }
-    .btn-amarelo { background: var(--amarelo); color: #111; }
-    .btn-azul { background: var(--azul); color: #fff; }
-    .btn-verde { background: var(--verde); color: #fff; }
-    .btn-cinza { background: #e0e0e0; color: #222; }
-    .btn-vermelho { background: #e53935; color: #fff; padding: 8px 12px; width: auto; margin-top: 0; font-size: 0.82rem; }
-
-    .status-box {
+    .aviso {
       margin-top: 10px;
       padding: 10px;
       border-radius: 8px;
       font-size: 0.86rem;
-      line-height: 1.4;
       display: none;
     }
-    .status-info { display: block; background: #e3f2fd; color: #0d47a1; }
-    .status-ok { display: block; background: #e8f5e9; color: #1b5e20; }
-    .status-erro { display: block; background: #ffebee; color: #b71c1c; }
-
-    .produto-vitrine {
+    .aviso.ok { display: block; background: #e8f5e9; color: #1b5e20; }
+    .aviso.erro { display: block; background: #ffebee; color: #b71c1c; }
+    .aviso.info { display: block; background: #e3f2fd; color: #0d47a1; }
+    .card-prod {
       background: #fff;
-      border-radius: 12px;
-      padding: 16px;
-      margin-bottom: 16px;
-      box-shadow: 0 2px 10px rgba(0,0,0,0.07);
-    }
-    .produto-vitrine img {
-      width: 100%;
-      max-height: 280px;
-      object-fit: contain;
-      border-radius: 8px;
+      border-radius: 10px;
+      padding: 14px;
       margin-bottom: 12px;
+      box-shadow: 0 2px 6px rgba(0,0,0,0.06);
     }
-    .produto-titulo { font-size: 1.05rem; font-weight: 700; margin-bottom: 6px; color: #111; }
-    .produto-preco { font-size: 1.4rem; font-weight: 800; color: var(--verde); margin-bottom: 10px; }
-    .produto-legenda { font-size: 0.9rem; color: #444; line-height: 1.45; margin-bottom: 12px; background: #f9f9f9; padding: 10px; border-radius: 8px; }
-    .link-comprar {
+    .card-prod img { width: 100%; max-height: 240px; object-fit: contain; margin-bottom: 10px; }
+    .preco-prod { font-size: 1.25rem; font-weight: 800; color: #00a650; margin: 6px 0; }
+    .btn-comprar {
       display: block;
       text-align: center;
-      background: var(--azul);
-      color: #fff;
       text-decoration: none;
-      padding: 13px;
-      border-radius: 8px;
+      background: #3483fa;
+      color: #fff;
       font-weight: 800;
-      margin-top: 8px;
-    }
-
-    .item-admin {
-      display: flex;
-      justify-content: space-between;
-      align-items: center;
-      gap: 10px;
       padding: 12px;
-      border: 1px solid var(--borda);
       border-radius: 8px;
-      margin-bottom: 8px;
+      margin-top: 10px;
     }
-
-    .row-botoes { display: flex; gap: 8px; margin-top: 10px; }
-    .row-botoes .btn { margin-top: 0; }
+    .linha { display: flex; gap: 8px; }
   </style>
 </head>
 <body>
 
-  <header>
-    <h1 id="tituloTopo">Ofertas Mercado Livre</h1>
-    <button type="button" class="btn-modo" id="btnPainel">Painel Vendedor</button>
+  <header class="topo">
+    <h1 id="tituloApp">Ofertas Mercado Livre</h1>
+    <button type="button" class="btn btn-topo" id="btnAbrirAcesso">Painel</button>
   </header>
 
-  <div class="container">
+  <main class="container">
 
-    <!-- Caixa de senha na própria tela (não depende de prompt do navegador) -->
-    <div class="card" id="boxSenha" style="display: none;">
-      <h2>Acesso ao Painel do Vendedor</h2>
-      <label for="inputSenhaPainel">Digite a senha do painel</label>
-      <input type="password" id="inputSenhaPainel" placeholder="Digite a senha" autocomplete="off" />
-      <div class="row-botoes">
-        <button type="button" class="btn btn-azul" id="btnEntrarSenha">Entrar</button>
-        <button type="button" class="btn btn-cinza" id="btnCancelarSenha">Cancelar</button>
+    <section class="caixa" id="areaSenha" style="display:none;">
+      <h2>Entrar no Painel</h2>
+      <label for="campoSenha">Senha</label>
+      <input type="password" id="campoSenha" placeholder="Digite a senha" autocomplete="off" />
+      <div class="linha">
+        <button type="button" class="btn btn-azul" id="btnConfirmarSenha">Entrar</button>
+        <button type="button" class="btn btn-cinza" id="btnFecharSenha">Fechar</button>
       </div>
-      <div id="statusSenha" class="status-box"></div>
-    </div>
+      <div class="aviso" id="msgSenha"></div>
+    </section>
 
-    <!-- Vitrine pública -->
-    <div id="telaVitrine">
+    <section id="areaVitrine">
       <div id="listaVitrine"></div>
-    </div>
+    </section>
 
-    <!-- Painel administrativo -->
-    <div id="telaPainel" style="display: none;">
-      <div class="metricas">
-        <div class="metrica-box">
-          <strong id="statProdutos">0</strong>
-          <span>Produtos</span>
-        </div>
-        <div class="metrica-box">
-          <strong id="statCliques">0</strong>
-          <span>Cliques</span>
-        </div>
-        <div class="metrica-box">
-          <strong id="statFeedbacks">0</strong>
-          <span>Feedbacks</span>
-        </div>
+    <section id="areaPainel" style="display:none;">
+      <div class="caixa">
+        <h2>Enviar Link meli.la para o Robô</h2>
+        <label for="campoToken">GitHub Token</label>
+        <input type="password" id="campoToken" placeholder="ghp_..." />
+
+        <label for="campoLinkRobo">Link do Mercado Livre (meli.la)</label>
+        <input type="url" id="campoLinkRobo" placeholder="https://meli.la/..." />
+
+        <button type="button" class="btn btn-verde" id="btnDispararRobo">Enviar para o Robô</button>
+        <button type="button" class="btn btn-amarelo" id="btnAtualizarProd">Atualizar Produtos</button>
+        <div class="aviso" id="msgRobo"></div>
       </div>
 
-      <div class="card">
-        <h2>1. Enviar Link para o Robô do GitHub</h2>
-        <p style="font-size:0.85rem; color:#555; margin-bottom:8px;">
-          Cole o link <b>meli.la</b> e envie para o GitHub Actions buscar foto, preço e legenda automaticamente.
-        </p>
+      <div class="caixa">
+        <h2>Cadastro Manual</h2>
+        <label for="campoLinkMan">Link</label>
+        <input type="url" id="campoLinkMan" placeholder="https://meli.la/..." />
 
-        <label for="inputToken">GitHub Personal Access Token</label>
-        <input type="password" id="inputToken" placeholder="ghp_..." />
+        <label for="campoNomeMan">Nome do Produto</label>
+        <input type="text" id="campoNomeMan" placeholder="Nome do produto" />
 
-        <label for="inputLinkRobo">Link de Afiliado (meli.la)</label>
-        <input type="url" id="inputLinkRobo" placeholder="https://meli.la/..." />
+        <label for="campoPrecoMan">Preço</label>
+        <input type="text" id="campoPrecoMan" placeholder="Ex: R$ 99,90" />
 
-        <button type="button" class="btn btn-verde" id="btnEnviarRobo">🤖 Enviar Link para o Robô</button>
-        <button type="button" class="btn btn-amarelo" id="btnAtualizarLista">🔄 Atualizar Lista</button>
-        <div id="statusRobo" class="status-box"></div>
+        <label for="campoLegendaMan">Legenda</label>
+        <textarea id="campoLegendaMan" rows="2" placeholder="Descrição do produto"></textarea>
+
+        <button type="button" class="btn btn-azul" id="btnSalvarMan">Salvar no GitHub</button>
+        <div class="aviso" id="msgMan"></div>
       </div>
 
-      <div class="card">
-        <h2>2. Cadastro Manual Rápido</h2>
-        <label for="inputLinkManual">Link de Afiliado</label>
-        <input type="url" id="inputLinkManual" placeholder="https://meli.la/..." />
-
-        <label for="inputNomeManual">Nome do Produto</label>
-        <input type="text" id="inputNomeManual" placeholder="Nome do produto" />
-
-        <label for="inputPrecoManual">Preço</label>
-        <input type="text" id="inputPrecoManual" placeholder="Ex: R$ 144,99" />
-
-        <label for="inputLegendaManual">Legenda / Áudio</label>
-        <textarea id="inputLegendaManual" rows="3" placeholder="Explicação do produto"></textarea>
-
-        <button type="button" class="btn btn-amarelo" id="btnOuvirManual">🔊 Ouvir Áudio</button>
-        <button type="button" class="btn btn-azul" id="btnSalvarManual">➕ Adicionar e Salvar no GitHub</button>
-        <div id="statusManual" class="status-box"></div>
-      </div>
-
-      <div class="card">
-        <h2>3. Produtos Cadastrados</h2>
+      <div class="caixa">
+        <h2>Produtos Cadastrados (<span id="totalItens">0</span>)</h2>
         <div id="listaAdmin"></div>
       </div>
-    </div>
+    </section>
 
-  </div>
+  </main>
 
   <script>
     (function () {
-      const SENHA_CORRETA = "hasonsata";
-      const OWNER = "satavendedor-spec";
-      const REPO = "afiliado-jean-carlos";
-      const ARQUIVO = "produtos.json";
-      const WORKFLOW = "adicionar-oferta.yml";
+      var SENHA_ADMIN = "hasonsata";
+      var DONO = "satavendedor-spec";
+      var REPO = "afiliado-jean-carlos";
+      var ARQUIVO_JSON = "produtos.json";
+      var WORKFLOW_YML = "adicionar-oferta.yml";
 
-      let produtos = [];
-      let painelLiberado = false;
-      let painelVisivel = false;
+      var itens = [];
+      var logado = false;
+      var vendoPainel = false;
 
-      function setStatus(id, msg, tipo) {
-        const el = document.getElementById(id);
+      function mostrarMsg(id, texto, tipo) {
+        var el = document.getElementById(id);
         if (!el) return;
-        el.className = "status-box status-" + tipo;
-        el.textContent = msg;
+        el.className = "aviso " + tipo;
+        el.textContent = texto;
       }
 
-      function limparStatus(id) {
-        const el = document.getElementById(id);
+      function limparMsg(id) {
+        var el = document.getElementById(id);
         if (!el) return;
-        el.className = "status-box";
+        el.className = "aviso";
         el.textContent = "";
       }
 
-      function gerarLegenda(nome, preco) {
-        const partePreco = preco ? " por " + preco : "";
-        return "Confira esta oferta: " + nome + partePreco + ". Produto selecionado com entrega rápida. Clique no botão azul para comprar com segurança no Mercado Livre.";
+      function atualizarVisao() {
+        document.getElementById("areaSenha").style.display = "none";
+        document.getElementById("areaVitrine").style.display = vendoPainel ? "none" : "block";
+        document.getElementById("areaPainel").style.display = vendoPainel ? "block" : "none";
+        document.getElementById("btnAbrirAcesso").textContent = vendoPainel ? "Vitrine" : "Painel";
+        document.getElementById("tituloApp").textContent = vendoPainel ? "Painel - Jean Carlos" : "Ofertas Mercado Livre";
       }
 
-      function atualizarTela() {
-        const vitrine = document.getElementById("telaVitrine");
-        const painel = document.getElementById("telaPainel");
-        const boxSenha = document.getElementById("boxSenha");
-        const btnPainel = document.getElementById("btnPainel");
-        const titulo = document.getElementById("tituloTopo");
-
-        if (painelVisivel) {
-          vitrine.style.display = "none";
-          boxSenha.style.display = "none";
-          painel.style.display = "block";
-          btnPainel.textContent = "Ver Vitrine";
-          titulo.textContent = "Painel - Jean Carlos";
-        } else {
-          painel.style.display = "none";
-          vitrine.style.display = "block";
-          btnPainel.textContent = "Painel Vendedor";
-          titulo.textContent = "Ofertas Mercado Livre";
-        }
-      }
-
-      function aoClicarBotaoPainel() {
-        if (painelVisivel) {
-          painelVisivel = false;
-          document.getElementById("boxSenha").style.display = "none";
-          atualizarTela();
+      function aoClicarBotaoTopo() {
+        if (vendoPainel) {
+          vendoPainel = false;
+          logado = false;
+          atualizarVisao();
           return;
         }
-
-        if (painelLiberado) {
-          painelVisivel = true;
-          atualizarTela();
+        if (logado) {
+          vendoPainel = true;
+          atualizarVisao();
           return;
         }
-
-        const boxSenha = document.getElementById("boxSenha");
-        const estaVisivel = boxSenha.style.display === "block";
-        boxSenha.style.display = estaVisivel ? "none" : "block";
-        limparStatus("statusSenha");
-        if (!estaVisivel) {
-          const inp = document.getElementById("inputSenhaPainel");
+        var box = document.getElementById("areaSenha");
+        var abrir = box.style.display !== "block";
+        box.style.display = abrir ? "block" : "none";
+        limparMsg("msgSenha");
+        if (abrir) {
+          var inp = document.getElementById("campoSenha");
           inp.value = "";
           inp.focus();
         }
       }
 
-      function validarSenha() {
-        const digitada = (document.getElementById("inputSenhaPainel").value || "").trim();
-        if (digitada === SENHA_CORRETA) {
-          painelLiberado = true;
-          painelVisivel = true;
-          limparStatus("statusSenha");
-          atualizarTela();
+      function aoConfirmarSenha() {
+        var valor = (document.getElementById("campoSenha").value || "").trim();
+        if (valor === SENHA_ADMIN) {
+          logado = true;
+          vendoPainel = true;
+          limparMsg("msgSenha");
+          atualizarVisao();
         } else {
-          setStatus("statusSenha", "Senha incorreta. Tente novamente.", "erro");
+          mostrarMsg("msgSenha", "Senha incorreta.", "erro");
         }
       }
 
-      function falarTexto(texto) {
-        if (!texto) return;
-        try {
-          if ("speechSynthesis" in window) {
-            window.speechSynthesis.cancel();
-            const fala = new SpeechSynthesisUtterance(texto);
-            fala.lang = "pt-BR";
-            window.speechSynthesis.speak(fala);
-          }
-        } catch (_) {}
-      }
+      function desenharItens() {
+        document.getElementById("totalItens").textContent = String(itens.length);
 
-      function atualizarMetricas() {
-        document.getElementById("statProdutos").textContent = String(produtos.length);
-        const cliques = produtos.reduce((soma, item) => soma + (Number(item.cliques) || 0), 0);
-        const feedbacks = produtos.reduce((soma, item) => soma + (Number(item.feedbacks) || 0), 0);
-        document.getElementById("statCliques").textContent = String(cliques);
-        document.getElementById("statFeedbacks").textContent = String(feedbacks);
-      }
-
-      function renderizar() {
-        atualizarMetricas();
-
-        const listaVitrine = document.getElementById("listaVitrine");
-        if (!produtos.length) {
-          listaVitrine.innerHTML = '<div class="card" style="text-align:center;">Nenhuma oferta cadastrada no momento.</div>';
+        var vitrine = document.getElementById("listaVitrine");
+        if (!itens.length) {
+          vitrine.innerHTML = '<div class="caixa">Nenhum produto cadastrado no momento.</div>';
         } else {
-          listaVitrine.innerHTML = produtos.map((p, idx) => {
-            const imgHtml = p.imagem ? '<img src="' + p.imagem + '" alt="' + (p.nome || "Produto") + '" loading="lazy" />' : "";
+          vitrine.innerHTML = itens.map(function (p) {
             return (
-              '<div class="produto-vitrine">' +
-                imgHtml +
-                '<div class="produto-titulo">' + (p.nome || "Oferta") + '</div>' +
-                '<div class="produto-preco">' + (p.preco || "Ver oferta") + '</div>' +
-                '<div class="produto-legenda">' + (p.legenda || "") + '</div>' +
-                '<button type="button" class="btn btn-amarelo" style="margin-top:0;" data-audio-idx="' + idx + '">🔊 Ouvir Explicação</button>' +
-                '<a class="link-comprar" href="' + (p.link || "#") + '" target="_blank" rel="noopener noreferrer">🛒 Comprar no Mercado Livre</a>' +
+              '<div class="card-prod">' +
+                (p.imagem ? '<img src="' + p.imagem + '" alt="" />' : "") +
+                '<h3>' + (p.nome || "Oferta") + '</h3>' +
+                '<div class="preco-prod">' + (p.preco || "Ver oferta") + '</div>' +
+                '<p style="font-size:0.9rem;color:#444;">' + (p.legenda || "") + '</p>' +
+                '<a class="btn-comprar" href="' + (p.link || "#") + '" target="_blank" rel="noopener noreferrer">Comprar no Mercado Livre</a>' +
+              '</div>'
+            );
+          }).join("");
+        }
+
+        var admin = document.getElementById("listaAdmin");
+        if (!itens.length) {
+          admin.innerHTML = '<p style="font-size:0.88rem;color:#666;">Sem itens.</p>';
+        } else {
+          admin.innerHTML = itens.map(function (p) {
+            return (
+              '<div style="display:flex;justify-content:space-between;align-items:center;gap:8px;padding:8px 0;border-bottom:1px solid #eee;">' +
+                '<span style="font-size:0.88rem;"><strong>' + (p.nome || "Oferta") + '</strong> — ' + (p.preco || "") + '</span>' +
+                '<button type="button" class="btn" style="background:#e53935;color:#fff;padding:6px 10px;font-size:0.8rem;" data-del="' + p.id + '">Excluir</button>' +
               '</div>'
             );
           }).join("");
 
-          listaVitrine.querySelectorAll("[data-audio-idx]").forEach((btn) => {
-            btn.addEventListener("click", () => {
-              const i = Number(btn.getAttribute("data-audio-idx"));
-              if (produtos[i]) falarTexto(produtos[i].legenda || produtos[i].nome);
+          var botoesDel = admin.querySelectorAll("[data-del]");
+          for (var i = 0; i < botoesDel.length; i++) {
+            botoesDel[i].addEventListener("click", function () {
+              var idAlvo = Number(this.getAttribute("data-del"));
+              itens = itens.filter(function (item) { return Number(item.id) !== idAlvo; });
+              desenharItens();
+              salvarArquivoGitHub("msgRobo");
             });
-          });
+          }
         }
+      }
 
-        const listaAdmin = document.getElementById("listaAdmin");
-        if (!produtos.length) {
-          listaAdmin.innerHTML = '<p style="font-size:0.88rem; color:#666;">Nenhum produto cadastrado.</p>';
-        } else {
-          listaAdmin.innerHTML = produtos.map((p) => (
-            '<div class="item-admin">' +
-              '<div>' +
-                '<strong style="display:block; font-size:0.92rem;">' + (p.nome || "Oferta") + '</strong>' +
-                '<span style="font-size:0.8rem; color:#555;">' + (p.preco || "") + '</span>' +
-              '</div>' +
-              '<button type="button" class="btn btn-vermelho" data-del-id="' + p.id + '">Excluir</button>' +
-            '</div>'
-          )).join("");
+      function buscarProdutos(avisar) {
+        var url = "https://raw.githubusercontent.com/" + DONO + "/" + REPO + "/main/" + ARQUIVO_JSON + "?t=" + Date.now();
+        fetch(url, { cache: "no-store" })
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (dados) {
+            if (Array.isArray(dados)) {
+              itens = dados;
+              desenharItens();
+              if (avisar) mostrarMsg("msgRobo", "Lista atualizada (" + itens.length + " produto(s)).", "ok");
+            }
+          })
+          .catch(function () {});
+      }
 
-          listaAdmin.querySelectorAll("[data-del-id]").forEach((btn) => {
-            btn.addEventListener("click", async () => {
-              const id = Number(btn.getAttribute("data-del-id"));
-              produtos = produtos.filter((item) => Number(item.id) !== id);
-              renderizar();
-              await salvarJsonNoGitHub("statusRobo");
+      function enviarParaWorkflow() {
+        var token = (document.getElementById("campoToken").value || "").trim();
+        var link = (document.getElementById("campoLinkRobo").value || "").trim();
+        if (!token) {
+          mostrarMsg("msgRobo", "Preencha o GitHub Token.", "erro");
+          return;
+        }
+        if (!link || link.indexOf("http") !== 0) {
+          mostrarMsg("msgRobo", "Cole um link válido começando com http.", "erro");
+          return;
+        }
+        try { localStorage.setItem("gh_token_sata", token); } catch (e) {}
+
+        mostrarMsg("msgRobo", "Enviando link para o GitHub Actions...", "info");
+        var apiUrl = "https://api.github.com/repos/" + DONO + "/" + REPO + "/actions/workflows/" + WORKFLOW_YML + "/dispatches";
+
+        fetch(apiUrl, {
+          method: "POST",
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json",
+            "Content-Type": "application/json"
+          },
+          body: JSON.stringify({ ref: "main", inputs: { link: link } })
+        })
+          .then(function (r) {
+            if (r.status === 204 || r.ok) {
+              document.getElementById("campoLinkRobo").value = "";
+              mostrarMsg("msgRobo", "Link enviado! A lista será atualizada em cerca de 45 segundos.", "ok");
+              setTimeout(function () { buscarProdutos(true); }, 45000);
+            } else {
+              return r.json().then(function (err) {
+                throw new Error((err && err.message) || ("Erro HTTP " + r.status));
+              });
+            }
+          })
+          .catch(function (err) {
+            mostrarMsg("msgRobo", "Falha ao enviar: " + err.message, "erro");
+          });
+      }
+
+      function salvarArquivoGitHub(msgId) {
+        var token = (document.getElementById("campoToken").value || "").trim();
+        if (!token) {
+          mostrarMsg(msgId, "Preencha o GitHub Token para salvar.", "erro");
+          return;
+        }
+        try { localStorage.setItem("gh_token_sata", token); } catch (e) {}
+
+        mostrarMsg(msgId, "Salvando produtos.json no GitHub...", "info");
+        var apiFile = "https://api.github.com/repos/" + DONO + "/" + REPO + "/contents/" + ARQUIVO_JSON;
+
+        fetch(apiFile, {
+          headers: {
+            "Authorization": "Bearer " + token,
+            "Accept": "application/vnd.github+json"
+          }
+        })
+          .then(function (r) { return r.ok ? r.json() : {}; })
+          .then(function (info) {
+            var jsonTexto = JSON.stringify(itens, null, 2);
+            var base64 = btoa(unescape(encodeURIComponent(jsonTexto)));
+            var corpo = { message: "Atualiza produtos.json", content: base64 };
+            if (info && info.sha) corpo.sha = info.sha;
+
+            return fetch(apiFile, {
+              method: "PUT",
+              headers: {
+                "Authorization": "Bearer " + token,
+                "Accept": "application/vnd.github+json",
+                "Content-Type": "application/json"
+              },
+              body: JSON.stringify(corpo)
             });
-          });
-        }
-      }
-
-      async function carregarProdutos(mostrarMsg) {
-        try {
-          const url = "https://raw.githubusercontent.com/" + OWNER + "/" + REPO + "/main/" + ARQUIVO + "?t=" + Date.now();
-          const resp = await fetch(url, { cache: "no-store" });
-          if (resp.ok) {
-            const dados = await resp.json();
-            if (Array.isArray(dados)) {
-              produtos = dados;
-              renderizar();
-              if (mostrarMsg) setStatus("statusRobo", "Lista atualizada (" + produtos.length + " produto(s)).", "ok");
-              return;
+          })
+          .then(function (r) {
+            if (!r.ok) {
+              return r.json().then(function (err) {
+                throw new Error((err && err.message) || ("Erro HTTP " + r.status));
+              });
             }
-          }
-        } catch (_) {}
-
-        try {
-          const respLocal = await fetch(ARQUIVO + "?t=" + Date.now(), { cache: "no-store" });
-          if (respLocal.ok) {
-            const dados = await respLocal.json();
-            if (Array.isArray(dados)) {
-              produtos = dados;
-              renderizar();
-            }
-          }
-        } catch (_) {}
+            mostrarMsg(msgId, "Salvo no GitHub com sucesso!", "ok");
+          })
+          .catch(function (err) {
+            mostrarMsg(msgId, "Erro ao salvar: " + err.message, "erro");
+          });
       }
 
-      async function enviarParaRobo() {
-        const token = (document.getElementById("inputToken").value || "").trim();
-        const link = (document.getElementById("inputLinkRobo").value || "").trim();
-        if (!token) {
-          setStatus("statusRobo", "Informe o GitHub Token primeiro.", "erro");
-          return;
-        }
-        if (!link.startsWith("http")) {
-          setStatus("statusRobo", "Cole um link válido começando com http.", "erro");
-          return;
-        }
-        try { localStorage.setItem("gh_token_afiliado", token); } catch (_) {}
-
-        setStatus("statusRobo", "Enviando link para o GitHub Actions...", "info");
-        try {
-          const url = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/actions/workflows/" + WORKFLOW + "/dispatches";
-          const resp = await fetch(url, {
-            method: "POST",
-            headers: {
-              Authorization: "Bearer " + token,
-              Accept: "application/vnd.github+json",
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify({ ref: "main", inputs: { link: link } })
-          });
-
-          if (resp.status === 204 || resp.ok) {
-            document.getElementById("inputLinkRobo").value = "";
-            setStatus("statusRobo", "Link enviado! O robô vai atualizar o arquivo em cerca de 45 segundos.", "ok");
-            setTimeout(() => carregarProdutos(true), 45000);
-          } else {
-            const erroJson = await resp.json().catch(() => ({}));
-            throw new Error(erroJson.message || "Falha ao disparar workflow (HTTP " + resp.status + ")");
-          }
-        } catch (err) {
-          setStatus("statusRobo", "Erro: " + err.message, "erro");
-        }
-      }
-
-      async function salvarJsonNoGitHub(statusId) {
-        const token = (document.getElementById("inputToken").value || "").trim();
-        if (!token) {
-          setStatus(statusId, "Informe o GitHub Token para salvar no repositório.", "erro");
-          return;
-        }
-        try { localStorage.setItem("gh_token_afiliado", token); } catch (_) {}
-
-        setStatus(statusId, "Salvando produtos.json no GitHub...", "info");
-        const apiUrl = "https://api.github.com/repos/" + OWNER + "/" + REPO + "/contents/" + ARQUIVO;
-
-        try {
-          let sha = null;
-          const getResp = await fetch(apiUrl, {
-            headers: { Authorization: "Bearer " + token, Accept: "application/vnd.github+json" }
-          });
-          if (getResp.ok) {
-            const info = await getResp.json();
-            sha = info.sha;
-          }
-
-          const jsonStr = JSON.stringify(produtos, null, 2);
-          const base64 = btoa(unescape(encodeURIComponent(jsonStr)));
-          const body = { message: "Atualiza produtos.json", content: base64 };
-          if (sha) body.sha = sha;
-
-          const putResp = await fetch(apiUrl, {
-            method: "PUT",
-            headers: {
-              Authorization: "Bearer " + token,
-              Accept: "application/vnd.github+json",
-              "Content-Type": "application/json"
-            },
-            body: JSON.stringify(body)
-          });
-
-          if (!putResp.ok) {
-            const errJson = await putResp.json().catch(() => ({}));
-            throw new Error(errJson.message || "Erro HTTP " + putResp.status);
-          }
-
-          setStatus(statusId, "Salvo no GitHub com sucesso!", "ok");
-        } catch (err) {
-          setStatus(statusId, "Erro ao salvar: " + err.message, "erro");
-        }
-      }
-
-      async function adicionarManual() {
-        const link = (document.getElementById("inputLinkManual").value || "").trim();
-        const nome = (document.getElementById("inputNomeManual").value || "").trim();
-        const preco = (document.getElementById("inputPrecoManual").value || "").trim();
-        let legenda = (document.getElementById("inputLegendaManual").value || "").trim();
+      function salvarManual() {
+        var link = (document.getElementById("campoLinkMan").value || "").trim();
+        var nome = (document.getElementById("campoNomeMan").value || "").trim();
+        var preco = (document.getElementById("campoPrecoMan").value || "").trim();
+        var legenda = (document.getElementById("campoLegendaMan").value || "").trim();
 
         if (!link || !nome) {
-          setStatus("statusManual", "Preencha pelo menos o link e o nome do produto.", "erro");
+          mostrarMsg("msgMan", "Preencha link e nome do produto.", "erro");
           return;
         }
 
-        if (!legenda) legenda = gerarLegenda(nome, preco);
-
-        produtos.unshift({
+        itens.unshift({
           id: Date.now(),
           link: link,
           nome: nome,
           preco: preco || "Ver oferta",
           imagem: "",
-          legenda: legenda,
+          legenda: legenda || ("Confira esta oferta: " + nome),
           cliques: 0,
           feedbacks: 0
         });
 
-        renderizar();
-        await salvarJsonNoGitHub("statusManual");
+        desenharItens();
+        salvarArquivoGitHub("msgMan");
 
-        document.getElementById("inputLinkManual").value = "";
-        document.getElementById("inputNomeManual").value = "";
-        document.getElementById("inputPrecoManual").value = "";
-        document.getElementById("inputLegendaManual").value = "";
+        document.getElementById("campoLinkMan").value = "";
+        document.getElementById("campoNomeMan").value = "";
+        document.getElementById("campoPrecoMan").value = "";
+        document.getElementById("campoLegendaMan").value = "";
       }
 
-      function init() {
-        try {
-          const salvo = localStorage.getItem("gh_token_afiliado");
-   
+      try {
+        var tokenSalvo = localStorage.getItem("gh_token_sata");
+        if (tokenSalvo) document.getElementById("campoToken").value = tokenSalvo;
+      } catch (e) {}
+
+      document.getElementById("btnAbrirAcesso").addEventListener("click", aoClicarBotaoTopo);
+      document.getElementById("btnConfirmarSenha").addEventListener("click", aoConfirmarSenha);
+      document.getElementById("btnFecharSenha").addEventListener("click", function () {
+        document.getElementById("areaSenha").style.display = "none";
+      });
+      document.getElementById("btnDispararRobo").addEventListener("click", enviarParaWorkflow);
+      document.getElementById("btnAtualizarProd").addEventListener("click", function () { buscarProdutos(true); });
+      document.getElementById("btnSalvarMan").addEventListener("click", salvarManual);
+
+      desenharItens();
+      buscarProdutos(false);
+    })();
+  </script>
+</body>
+</html>
+
