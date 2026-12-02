@@ -1,0 +1,40 @@
+name: Adicionar Oferta Meli.la
+
+on:
+  workflow_dispatch:
+    inputs:
+      link:
+        description: "Link de afiliado (ex: https://meli.la/...)"
+        required: true
+        type: string
+
+permissions:
+  contents: write
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar repositório
+        uses: actions/checkout@v4
+
+      - name: Configurar Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Instalar dependências
+        run: pip install requests beautifulsoup4
+
+      - name: Buscar dados do link e atualizar produtos.json
+        env:
+          LINK_AFILIADO: ${{ inputs.link }}
+        run: python scripts/atualizar_produto.py
+
+      - name: Salvar alterações no GitHub
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add produtos.json
+          git diff --staged --quiet || git commit -m "Adiciona oferta via link meli.la"
+          git push
