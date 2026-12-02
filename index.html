@@ -262,6 +262,9 @@
       document.getElementById("inputFotoGaleria").addEventListener("change", carregarFotoLocal);
       document.getElementById("inputToken").addEventListener("change", salvarTokenLocal);
 
+      document.getElementById("inputNome").addEventListener("input", atualizarLegendaSeVazia);
+      document.getElementById("inputPreco").addEventListener("input", atualizarLegendaSeVazia);
+
       const inputLink = document.getElementById("inputLink");
       inputLink.addEventListener("input", () => {
         clearTimeout(timerDigitacao);
@@ -273,6 +276,15 @@
       inputLink.addEventListener("paste", () => {
         setTimeout(extrairDadosDoLink, 150);
       });
+    }
+
+    function atualizarLegendaSeVazia() {
+      const nome = document.getElementById("inputNome").value.trim();
+      const preco = document.getElementById("inputPreco").value.trim();
+      const campoLegenda = document.getElementById("inputLegenda");
+      if (nome && !campoLegenda.dataset.editadoManualmente) {
+        campoLegenda.value = gerarLegendaAutomatica(nome, preco);
+      }
     }
 
     function alternarPainel() {
@@ -363,6 +375,38 @@
       reader.readAsDataURL(file);
     }
 
+    async function buscarHtmlComFallback(url) {
+      const proxies = [
+        `https://api.allorigins.win/get?url=${encodeURIComponent(url)}`,
+        `https://corsproxy.io/?${encodeURIComponent(url)}`,
+        `https://api.codetabs.com/v1/proxy?quest=${encodeURIComponent(url)}`
+      ];
+
+      for (const proxy of proxies) {
+        try {
+          const resp = await fetch(proxy);
+          if (!resp.ok) continue;
+
+          if (proxy.includes("allorigins.win")) {
+            const data = await resp.json();
+            if (data && (data.contents || (data.status && data.status.url))) {
+              return {
+                urlFinal: (data.status && data.status.url) || url,
+                html: data.contents || ""
+              };
+            }
+          } else {
+            const texto = await resp.text();
+            if (texto && texto.length > 50) {
+              return { urlFinal: url, html: texto };
+            }
+          }
+        } catch (_) {}
+      }
+
+      throw new Error("Nenhum proxy retornou os dados do link");
+    }
+
     async function extrairDadosDoLink() {
       const linkOriginal = document.getElementById("inputLink").value.trim();
       if (!linkOriginal) {
@@ -370,16 +414,10 @@
         return;
       }
 
-      mostrarStatus("statusBusca", "⏳ Rastreando link meli.la e buscando foto, preço e título...", "info");
+      mostrarStatus("statusBusca", "⏳ Tentando resolver link meli.la e buscar foto, preço e título...", "info");
 
       try {
-        const proxyUrl = `https://api.allorigins.win/get?url=${encodeURIComponent(linkOriginal)}`;
-        const resp = await fetch(proxyUrl);
-        if (!resp.ok) throw new Error("Falha ao consultar proxy");
-
-        const data = await resp.json();
-        const urlFinal = (data.status && data.status.url) ? data.status.url : linkOriginal;
-        const html = data.contents || "";
+        const { urlFinal, html } = await buscarHtmlComFallback(linkOriginal);
 
         let titulo = "";
         let preco = "";
@@ -446,15 +484,22 @@
       } catch (erro) {
         mostrarStatus(
           "statusBusca",
-          "⚠️ Não foi possível puxar automaticamente agora. Preencha os campos abaixo ou cole o link completo (com MLB...).",
+          "⚠️ O Mercado Livre bloqueou a leitura automática deste link curto no momento. Preencha o nome/preço abaixo ou abra o link no navegador e cole a URL completa com MLB.",
           "erro"
         );
       }
     }
 
     function ouvirAudioLegenda(textoCustom) {
-      const texto = textoCustom || document.getElementById("inputLegenda").value.trim();
+      const nome = document.getElementById("inputNome").value.trim();
+      const preco = document.getElementById("inputPreco").value.trim();
+      let texto = textoCustom || document.getElementById("inputLegenda").value.trim();
+      if (!texto && nome) {
+        texto = gerarLegendaAutomatica(nome, preco);
+        document.getElementById("inputLegenda").value = texto;
+      }
       if (!texto) return;
+
       if ("speechSynthesis" in window) {
         window.speechSynthesis.cancel();
         const fala = new SpeechSynthesisUtterance(texto);
